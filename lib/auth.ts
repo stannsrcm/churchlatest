@@ -10,13 +10,11 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        if (
+        const res =
           credentials?.email === process.env.ADMIN_EMAIL &&
-          credentials?.password === process.env.ADMIN_PASSWORD
-        ) {
-          return { id: "1", name: "Admin", email: process.env.ADMIN_EMAIL };
-        }
-        return null;
+          credentials?.password === process.env.ADMIN_PASSWORD;
+        if (!res) return null;
+        return { id: "1", name: "Admin", email: process.env.ADMIN_EMAIL! };
       },
     }),
   ],
