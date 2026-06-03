@@ -46,7 +46,7 @@ export default function Home() {
       if (!res.ok) throw new Error(data.error || "Failed to send message");
 
       setStatus({ loading: false, success: true, error: "" });
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData({ name: "", email: "", prayer: "", message: "" });
       setTimeout(() => setStatus(s => ({ ...s, success: false })), 5000);
     } catch (err: any) {
       let errorMessage = err.message;
