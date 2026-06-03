@@ -23,8 +23,28 @@ A premium, production-ready 3D church website built with Next.js 14, Supabase, a
 ## 🔐 Admin Credentials
 
 - **URL**: `/login`
-- **Email**: 
-- **Password**: 
+- **Email**: Use the `ADMIN_EMAIL` value from `.env.local`
+- **Password**: Use the `ADMIN_PASSWORD` value from `.env.local`
+
+## 🧩 Required Environment Variables
+
+Set these values in your Vercel dashboard before deploying:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD`
+- `NEXTAUTH_SECRET`
+- `NEXTAUTH_URL`
+
+For Vercel, set `NEXTAUTH_URL` to your production domain, for example:
+
+```bash
+https://your-app-name.vercel.app
+```
+
+> Keep `.env.local` out of source control. `.gitignore` already ignores `.env*.local`.
 
 ## 🛠 Tech Stack
 

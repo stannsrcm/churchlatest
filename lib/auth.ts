@@ -10,11 +10,21 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        const res =
-          credentials?.email === process.env.ADMIN_EMAIL &&
-          credentials?.password === process.env.ADMIN_PASSWORD;
-        if (!res) return null;
-        return { id: "1", name: "Admin", email: process.env.ADMIN_EMAIL! };
+        const email = credentials?.email?.trim().toLowerCase();
+        const password = credentials?.password?.trim();
+        const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+        const adminPassword = process.env.ADMIN_PASSWORD?.trim();
+
+        if (!adminEmail || !adminPassword) {
+          console.error("Admin credentials are not configured in environment.");
+          return null;
+        }
+
+        if (email === adminEmail && password === adminPassword) {
+          return { id: "1", name: "Admin", email: process.env.ADMIN_EMAIL! };
+        }
+
+        return null;
       },
     }),
   ],

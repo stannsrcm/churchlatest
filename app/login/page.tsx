@@ -58,6 +58,7 @@ export default function LoginPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
+            <p className="text-gray-500 text-[10px] uppercase tracking-widest text-center">Use the admin email and password from your `.env.local` file.</p>
             <div className="space-y-2">
               <label className="text-[10px] uppercase tracking-widest text-gray-500 ml-4 font-bold">Admin Email</label>
               <div className="relative">
@@ -67,7 +68,7 @@ export default function LoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@church.com"
+                  placeholder="admin@stannsrcm.com"
                   className="w-full bg-white/5 border border-white/10 rounded-2xl px-12 py-4 outline-none focus:border-neon/50 transition-all"
                 />
               </div>
