@@ -3,18 +3,20 @@ import { supabase } from "@/lib/supabase";
 
 export async function POST(req: Request) {
   try {
-    const { name, email, message } = await req.json();
+    const { name, email, prayer, message } = await req.json();
 
-    if (!name || !email || !message) {
+    if (!name || !email || !prayer || !message) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
+
+    const storedMessage = `Prayer request: ${prayer}\n\nMessage: ${message}`;
 
     // Logic for sending to stannsrcm@gmail.com would go here
     console.log(`Email notification sent to stannsrcm@gmail.com for request from ${name}`);
 
     const { data, error } = await supabase
       .from("prayer_requests")
-      .insert([{ name, email, message }])
+      .insert([{ name, email, message: storedMessage }])
       .select();
 
     if (error) {

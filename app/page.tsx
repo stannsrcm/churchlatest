@@ -21,7 +21,7 @@ if (typeof window !== "undefined") {
 
 export default function Home() {
   const container = useRef<HTMLDivElement>(null);
-  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", prayer: "", message: "" });
   const [status, setStatus] = useState({ loading: false, success: false, error: "" });
   const [events, setEvents] = useState<any[]>([]);
   const { scrollYProgress } = useScroll();
@@ -275,8 +275,32 @@ export default function Home() {
                         <label className="text-[9px] font-black uppercase tracking-[0.3em] text-[#D1D5DB] ml-4">Full Name</label>
                         <input type="text" name="name" required value={formData.name} onChange={handleInputChange} className="w-full bg-white/[0.03] border border-white/5 rounded-2xl px-8 py-5 outline-none focus:border-[#D6B36A]/40 text-white" />
                       </div>
+                      <div className="space-y-2">
+                        <label className="text-[9px] font-black uppercase tracking-[0.3em] text-[#D1D5DB] ml-4">Email Address</label>
+                        <input type="email" name="email" required value={formData.email} onChange={handleInputChange} className="w-full bg-white/[0.03] border border-white/5 rounded-2xl px-8 py-5 outline-none focus:border-[#D6B36A]/40 text-white" />
+                      </div>
+                      <div className="md:col-span-2 space-y-2">
+                        <label className="text-[9px] font-black uppercase tracking-[0.3em] text-[#D1D5DB] ml-4">Prayer Request</label>
+                        <input type="text" name="prayer" required value={formData.prayer} onChange={handleInputChange} className="w-full bg-white/[0.03] border border-white/5 rounded-2xl px-8 py-5 outline-none focus:border-[#D6B36A]/40 text-white" placeholder="What would you like us to pray for?" />
+                      </div>
+                      <div className="md:col-span-2 space-y-2">
+                        <label className="text-[9px] font-black uppercase tracking-[0.3em] text-[#D1D5DB] ml-4">Message</label>
+                        <textarea name="message" required value={formData.message} onChange={handleInputChange} rows={6} className="w-full bg-white/[0.03] border border-white/5 rounded-[2rem] px-8 py-5 outline-none focus:border-[#D6B36A]/40 text-white" placeholder="Share any details or prayer intentions here..." />
+                      </div>
                     </div>
-                    <button type="submit" className="w-full py-6 rounded-2xl bg-[#D6B36A] text-[#0F141B] font-black uppercase tracking-[0.4em] text-[11px]">Submit Request</button>
+
+                    {status.error ? (
+                      <div className="rounded-3xl border border-red-500/20 bg-red-500/10 px-6 py-4 text-sm text-red-100">{status.error}</div>
+                    ) : null}
+                    {status.success ? (
+                      <div className="rounded-3xl border border-emerald-500/20 bg-emerald-500/10 px-6 py-4 text-sm text-emerald-100 flex items-center gap-3">
+                        <CheckCircle2 size={18} /> Your prayer request has been received. We will pray for you.
+                      </div>
+                    ) : null}
+
+                    <button type="submit" disabled={status.loading} className="w-full py-6 rounded-2xl bg-[#D6B36A] text-[#0F141B] font-black uppercase tracking-[0.4em] text-[11px] disabled:opacity-60 disabled:cursor-not-allowed">
+                      {status.loading ? "Sending Request..." : "Submit Request"}
+                    </button>
                   </form>
                 </motion.div>
               </div>
